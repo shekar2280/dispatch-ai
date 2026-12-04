@@ -1,0 +1,25 @@
+{
+  "name": "dispatch-ai-platform",
+  "version": "1.0.0",
+  "description": "Clinic operations dashboard and voice API",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/dev.mjs web api voice",
+    "dev:web": "npm --prefix ./apps/web run dev",
+    "dev:api": "node scripts/dev.mjs api",
+    "dev:voice": "node scripts/dev.mjs voice",
+    "dev:backend": "node scripts/dev.mjs api voice",
+    "docker": "docker compose up --build",
+    "docker:stop": "docker compose down",
+    "db:start": "npx supabase start",
+    "db:stop": "npx supabase stop",
+    "db:reset": "npx supabase db reset",
+    "build": "npm --prefix apps/web run build",
+    "lint": "npm --prefix apps/web run lint && cd apps/api && python -m ruff check . && python -m ruff format --check .",
+    "typecheck": "npm --prefix apps/web run typecheck",
+    "test:api": "cd apps/api && python -m pytest",
+    "test:web": "npm --prefix apps/web run test:unit",
+    "test:e2e": "npm --prefix apps/web run test:e2e"
+  },
+  "license": "MIT"
+}
